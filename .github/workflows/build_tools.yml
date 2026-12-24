@@ -88,7 +88,7 @@ env:
 jobs:
   build:
     name: Build • ${{ inputs.device }} • ${{ inputs.flasher_type }} • ${{ inputs.region }}
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repo
@@ -612,9 +612,9 @@ jobs:
           fi
 
           if [ -n "$seven" ]; then
-            "$seven" a -tzip -mm=Deflate -mx=3 -mfb=32 -mmt=8 -bso0 -bsp0 "$zip_path" .
+            "$seven" a -tzip -mx=0 -mmt=8 -bso0 -bsp0 "$zip_path" .
           else
-            zip -qr -3 "$zip_path" .
+            zip -qr -0 "$zip_path" .
           fi
 
           [ -f "$zip_path" ] || { echo "Packaging failed: ZIP not created at $zip_path"; exit 1; }
@@ -634,6 +634,7 @@ jobs:
           name: ${{ env.ARTIFACT_NAME }}
           path: ${{ env.ZIP_FILE }}
           retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
+          compression-level: 0
           
       # ===============================================================================
       # ===============================================================================
