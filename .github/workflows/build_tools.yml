@@ -611,12 +611,12 @@ jobs:
             seven=""
           fi
 
-          if [ -n "$seven" ]; then
-            "$seven" a -tzip -mm=Deflate -mx=3 -mfb=32 -mmt=8 -bso0 -bsp0 "$zip_path" .
-          else
-            zip -qr -3 "$zip_path" .
-          fi
-
+                 if [ -n "$seven" ]; then
+         "$seven" a -tzip -mx=0 -mmt=8 -bso0 -bsp0 "$zip_path" .
+       else
+         zip -qr -0 "$zip_path" .
+       fi
+       
           [ -f "$zip_path" ] || { echo "Packaging failed: ZIP not created at $zip_path"; exit 1; }
 
           {
@@ -627,13 +627,14 @@ jobs:
       # ===============================================================================
       # ===============================================================================
 
-      - name: Upload artifact
-        if: ${{ inputs.upload_to == 'Artifact Only' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.ARTIFACT_NAME }}
-          path: ${{ env.ZIP_FILE }}
-          retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
+         - name: Upload artifact
+     if: ${{ inputs.upload_to == 'Artifact Only' }}
+     uses: actions/upload-artifact@v4
+     with:
+       name: ${{ env.ARTIFACT_NAME }}
+       path: ${{ env.ZIP_FILE }}
+       retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
+       compression-level: 0
           
       # ===============================================================================
       # ===============================================================================
